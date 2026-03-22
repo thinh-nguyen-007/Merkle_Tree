@@ -3,8 +3,9 @@ CXXFLAGS = -std=c++20 \
 	-Iinclude \
 	-Iinclude/MerkleTree \
 	-Iinclude/ManualSHA256 \
+	-Iinclude/AvailableSHA256 \
 	-I$(RAYLIB_DIR)/include -O2
-LDFLAGS = -L$(RAYLIB_DIR)/lib -lraylib -lopengl32 -lgdi32 -lwinmm -luser32
+LDFLAGS = -L$(RAYLIB_DIR)/lib -lraylib -lcrypto -lssl -lopengl32 -lgdi32 -lwinmm -luser32
 
 SRC = $(wildcard src/*.cpp \
 				src/*/*.cpp)

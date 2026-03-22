@@ -1,0 +1,25 @@
+#include <iostream>
+#include <iomanip>
+#include <sstream>
+#include <openssl/sha.h>
+#include "SHA256.h"
+
+using namespace std;
+
+string sha256(const string& input) {
+    unsigned char hash[SHA256_DIGEST_LENGTH];
+
+    SHA256(
+        reinterpret_cast<const unsigned char*>(input.c_str()),
+        input.size(),
+        hash
+    );
+
+    stringstream ss;
+    for (int i = 0; i < SHA256_DIGEST_LENGTH; i++) {
+        ss << hex << setw(2) << setfill('0')
+           << static_cast<int>(hash[i]);
+    }
+
+    return ss.str();
+}
